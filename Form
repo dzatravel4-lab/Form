@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خدمات السفر والدراسة بالخارج</title>
+<style>
+  body { font-family: sans-serif; background: #f5f5f5; margin:0; padding:0; text-align:center; }
+  .hero { padding: 50px 20px; background: linear-gradient(#004aad, #002d6b); color: #fff; }
+  .hero img { width:120px; display:block; margin:0 auto 15px; border-radius:10px; }
+  .hero h1 { margin:0 0 10px; font-size:28px; }
+  .hero p { font-size:18px; opacity:0.9; }
+
+.container { max-width: 600px; margin: 30px auto; background:#fff; padding:20px; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+.flags { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:20px; }
+.flags img { width:40px; height:28px; border-radius:5px; box-shadow:0 2px 5px rgba(0,0,0,0.2); cursor:pointer; transition:0.2s; }
+.flags img:hover { transform: scale(1.1); }
+
+input, select, textarea, button { width:100%; padding:12px; margin:10px 0; border-radius:10px; border:1px solid #ccc; font-size:16px; }
+button { background:#004aad; color:#fff; border:none; cursor:pointer; transition:0.3s; }
+button:hover { background:#002d6b; } </style>
+
+</head>
+<body>
+
+<div class="hero">
+  <img src="https://i.imgur.com/8c7Jp1B.png" alt="Logo">
+  <h1>el joker travel</h1>
+  <p>خدمات السفر والدراسة في الخارج</p>
+</div>
+
+<div class="container">
+  <h2>احصل على استشارة مجانية</h2>
+
+  <div class="flags">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/Flag_of_France.svg" alt="France" onclick="selectCountry('فرنسا')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/03/Flag_of_Italy.svg" alt="Italy" onclick="selectCountry('إيطاليا')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Flag_of_the_United_States.svg" alt="USA" onclick="selectCountry('الولايات المتحدة')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Flag_of_Canada.svg" alt="Canada" onclick="selectCountry('كندا')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Flag_of_Spain.svg" alt="Spain" onclick="selectCountry('إسبانيا')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Flag_of_Germany.svg" alt="Germany" onclick="selectCountry('ألمانيا')">
+  </div>
+
+  <form id="simpleForm">
+    <input type="text" name="name" placeholder="الاسم الكامل" required>
+    <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+    <select name="country" id="countrySelect" required>
+      <option value="">اختر وجهتك</option>
+      <option value="فرنسا">فرنسا</option>
+      <option value="إيطاليا">إيطاليا</option>
+      <option value="الولايات المتحدة">الولايات المتحدة</option>
+      <option value="كندا">كندا</option>
+      <option value="إسبانيا">إسبانيا</option>
+      <option value="ألمانيا">ألمانيا</option>
+    </select>
+    <textarea name="message" placeholder="اكتب رسالتك هنا..." rows="4"></textarea>
+    <button type="submit">إرسال</button>
+  </form>
+  <p id="successMessage" style="color:green; display:none; margin-top:15px;">تم إرسال النموذج بنجاح!</p>
+</div>
+
+<script>
+  function selectCountry(country) {
+    document.getElementById('countrySelect').value = country;
+  }
+
+  document.getElementById('simpleForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('successMessage').style.display = 'block';
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
